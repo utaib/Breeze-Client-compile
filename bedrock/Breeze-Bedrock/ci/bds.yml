@@ -1,0 +1,43 @@
+# Loads the Breeze add-on in Mojang's Bedrock Dedicated Server: the oldest
+# version the add-on supports, the current release and the current preview.
+# Pushed to the branch bedrock-bds of utaib/Breeze-Client-compile by
+# Breeze-Bedrock/ci/push.sh --bds; the add-on source is in the commit before
+# the tip. The owner allowed accepting the BDS licence for this (2026-11-28).
+name: Breeze Bedrock add-on on a real server
+on:
+  push:
+    branches: [bedrock-bds]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bds:
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [oldest, release, preview]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Restore the add-on source from the commit before
+        run: git checkout HEAD~1 -- bedrock && cat bedrock/SOURCE.txt
+      - name: Find the server download
+        id: url
+        run: |
+          case "${{ matrix.server }}" in
+            oldest) echo "url=https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.0.03.zip" >> "$GITHUB_OUTPUT" ;;
+            *)
+              kind=serverBedrockLinux; [ "${{ matrix.server }}" = preview ] && kind=serverBedrockPreviewLinux
+              url=$(curl -fsSL -A "Mozilla/5.0" https://net-secondary.web.minecraft-services.net/api/v1.0/download/links \
+                | python3 -c "import json,sys; d=json.load(sys.stdin); print(next(l['downloadUrl'] for l in d['result']['links'] if l['downloadType']=='$kind'))")
+              echo "url=$url" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Load the add-on in the server
+        run: bash bedrock/Breeze-Bedrock/ci/bds_test.sh "${{ matrix.server }}" "${{ steps.url.outputs.url }}" bedrock/Breeze-Bedrock/dist "out-${{ matrix.server }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bds-${{ matrix.server }}
+          path: out-${{ matrix.server }}
