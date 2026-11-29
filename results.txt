@@ -1,0 +1,38 @@
+PASS: APK installs
+PASS: the app starts (its first log line)
+PASS: the sign-in screen is shown (the page says so)
+PASS: the sign-in screen renders its button
+PASS: the sign-in code from the API's device-code route is shown
+PASS: the stand-in approves and the app signs in (allowBedrock sent)
+PASS: Home opens after sign-in
+PASS: the header shows the gamertag without the Bedrock dot
+PASS: Account says it is a Bedrock account and that Java cosmetics are not available
+PASS: Home opens
+PASS: Home says Minecraft is not installed (the emulator has none)
+PASS: the Add-on tab opens
+PASS: the API announced the add-on
+PASS: the add-on downloaded and passed its size and SHA-256 check
+PASS: the hand-off says Minecraft is missing, as it should here
+PASS: the sample pack is in the emulator's Downloads
+PASS: the Packs tab opens
+PASS: the file picker shows the sample pack
+PASS: the picked pack passed its checks (name and version from its manifest)
+PASS: the app shows the pack's name
+PASS: the app shows the pack's version
+PASS: the pack hand-off says Minecraft is missing, as it should here
+PASS: the app tells the player Minecraft is missing
+PASS: a .mcpack opened by name resolves to Breeze
+PASS: a download typed as plain bytes resolves to Breeze
+PASS: Breeze is a share target for zip files
+PASS: a pack opened with Breeze passed its checks
+PASS: the app came to the front on the Packs tab
+PASS: a Java Edition pack opened with Breeze is refused
+PASS: the app says why
+PASS: the player's APK installs
+PASS: it starts against the live API
+PASS: its sign-in screen renders
+NOTE: the live API did not answer from this runner (its own probe timed out too); the app gave up and logged it
+PASS: with the live API unreachable the app says so plainly
+NOTE: uiautomator did not see the message text (the screenshot shows it)
+PASS: the player's build has the Packs tab
+failures: 0
