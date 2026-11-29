@@ -1,7 +1,0 @@
-{
-  "$schema": "../gen/schemas/mobile-schema.json",
-  "identifier": "default",
-  "description": "The app's one window. It calls only the app's own commands (sign-in, news, the add-on, opening the game); every network request and the hand-off to Minecraft happen in Rust and Kotlin, never from the page.",
-  "windows": ["main"],
-  "permissions": ["core:default"]
-}
