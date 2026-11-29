@@ -1,3 +1,3 @@
 # bedrock-bds
 
-Checks the Breeze Bedrock add-on (bds.yml). The source is in the commit before this one and is emptied after the run.
+Used to check the Breeze Bedrock add-on; last run 46221505114. Nothing here now.
